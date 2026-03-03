@@ -91,13 +91,32 @@ const List<StudySpot> _seedSpots = <StudySpot>[
   ),
 ];
 
-class MapTab extends StatelessWidget {
+class MapTab extends StatefulWidget {
   const MapTab({
     super.key,
     this.repository = const StudySpotRepository(),
   });
 
   final StudySpotRepository repository;
+
+  @override
+  State<MapTab> createState() => _MapTabState();
+}
+
+class _MapTabState extends State<MapTab> {
+  bool _isPinMode = false;
+
+  void _enterPinMode() {
+    setState(() {
+      _isPinMode = true;
+    });
+  }
+
+  void _exitPinMode() {
+    setState(() {
+      _isPinMode = false;
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -113,83 +132,117 @@ class MapTab extends StatelessWidget {
             ),
             const SizedBox(height: 12),
             Expanded(
-              child: DecoratedBox(
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(16),
-                  gradient: const LinearGradient(
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                    colors: <Color>[Color(0xFFDBEAFE), Color(0xFFF8FAFC)],
-                  ),
-                ),
-                child: FutureBuilder<List<StudySpot>>(
-                  future: repository.fetchApprovedSpots(),
-                  builder: (
-                    BuildContext context,
-                    AsyncSnapshot<List<StudySpot>> snapshot,
-                  ) {
-                    if (snapshot.connectionState != ConnectionState.done) {
-                      return const Center(child: CircularProgressIndicator());
-                    }
+              child: Stack(
+                children: <Widget>[
+                  DecoratedBox(
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(16),
+                      gradient: const LinearGradient(
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                        colors: <Color>[Color(0xFFDBEAFE), Color(0xFFF8FAFC)],
+                      ),
+                    ),
+                    child: FutureBuilder<List<StudySpot>>(
+                      future: widget.repository.fetchApprovedSpots(),
+                      builder: (
+                        BuildContext context,
+                        AsyncSnapshot<List<StudySpot>> snapshot,
+                      ) {
+                        if (snapshot.connectionState != ConnectionState.done) {
+                          return const Center(child: CircularProgressIndicator());
+                        }
 
-                    if (snapshot.hasError) {
-                      return const Center(
-                        child: Padding(
-                          padding: EdgeInsets.all(16),
-                          child: Text(
-                            'Unable to load approved spots right now.',
-                            textAlign: TextAlign.center,
-                          ),
-                        ),
-                      );
-                    }
-
-                    final List<StudySpot> approvedSpots =
-                        snapshot.data ?? <StudySpot>[];
-                    if (approvedSpots.isEmpty) {
-                      return const Center(
-                        child: Text('No approved study spots yet.'),
-                      );
-                    }
-
-                    return ListView(
-                      padding: const EdgeInsets.all(16),
-                      children: <Widget>[
-                        const Text(
-                          'UMich default viewport ready',
-                          textAlign: TextAlign.center,
-                        ),
-                        const SizedBox(height: 8),
-                        const Text(
-                          'Lat: 42.2780, Lng: -83.7382 | Zoom: 14.0',
-                          textAlign: TextAlign.center,
-                        ),
-                        const SizedBox(height: 16),
-                        Text('Approved spots: ${approvedSpots.length}'),
-                        const SizedBox(height: 8),
-                        for (final StudySpot spot in approvedSpots)
-                          Card(
-                            child: ListTile(
-                              title: Text(spot.title),
-                              subtitle: Text(
-                                '${spot.area.toUpperCase()} • ${spot.latitude.toStringAsFixed(4)}, ${spot.longitude.toStringAsFixed(4)}',
+                        if (snapshot.hasError) {
+                          return const Center(
+                            child: Padding(
+                              padding: EdgeInsets.all(16),
+                              child: Text(
+                                'Unable to load approved spots right now.',
+                                textAlign: TextAlign.center,
                               ),
-                              trailing: const Icon(Icons.chevron_right),
-                              onTap: () {
-                                showModalBottomSheet<void>(
-                                  context: context,
-                                  isScrollControlled: true,
-                                  builder: (BuildContext context) {
-                                    return SpotDetailSheet(spot: spot);
-                                  },
-                                );
-                              },
                             ),
+                          );
+                        }
+
+                        final List<StudySpot> approvedSpots =
+                            snapshot.data ?? <StudySpot>[];
+                        if (approvedSpots.isEmpty) {
+                          return const Center(
+                            child: Text('No approved study spots yet.'),
+                          );
+                        }
+
+                        return ListView(
+                          padding: const EdgeInsets.fromLTRB(16, 16, 16, 96),
+                          children: <Widget>[
+                            const Text(
+                              'UMich default viewport ready',
+                              textAlign: TextAlign.center,
+                            ),
+                            const SizedBox(height: 8),
+                            const Text(
+                              'Lat: 42.2780, Lng: -83.7382 | Zoom: 14.0',
+                              textAlign: TextAlign.center,
+                            ),
+                            const SizedBox(height: 16),
+                            Text('Approved spots: ${approvedSpots.length}'),
+                            const SizedBox(height: 8),
+                            for (final StudySpot spot in approvedSpots)
+                              Card(
+                                child: ListTile(
+                                  title: Text(spot.title),
+                                  subtitle: Text(
+                                    '${spot.area.toUpperCase()} • ${spot.latitude.toStringAsFixed(4)}, ${spot.longitude.toStringAsFixed(4)}',
+                                  ),
+                                  trailing: const Icon(Icons.chevron_right),
+                                  onTap: () {
+                                    showModalBottomSheet<void>(
+                                      context: context,
+                                      isScrollControlled: true,
+                                      builder: (BuildContext context) {
+                                        return SpotDetailSheet(spot: spot);
+                                      },
+                                    );
+                                  },
+                                ),
+                              ),
+                          ],
+                        );
+                      },
+                    ),
+                  ),
+                  if (_isPinMode)
+                    Positioned(
+                      top: 12,
+                      left: 12,
+                      right: 12,
+                      child: Card(
+                        color: Theme.of(context).colorScheme.surface,
+                        child: ListTile(
+                          leading: const Icon(Icons.place_outlined),
+                          title: const Text('Pin Mode active'),
+                          subtitle: const Text(
+                            'Tap the map to place your study spot pin.',
                           ),
-                      ],
-                    );
-                  },
-                ),
+                          trailing: IconButton(
+                            onPressed: _exitPinMode,
+                            icon: const Icon(Icons.close),
+                          ),
+                        ),
+                      ),
+                    ),
+                  Positioned(
+                    right: 16,
+                    bottom: 16,
+                    child: FloatingActionButton.extended(
+                      heroTag: 'map-add-spot-fab',
+                      onPressed: _enterPinMode,
+                      icon: const Icon(Icons.add_location_alt_outlined),
+                      label: const Text('Add Spot'),
+                    ),
+                  ),
+                ],
               ),
             ),
           ],

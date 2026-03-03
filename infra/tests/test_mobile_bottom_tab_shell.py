@@ -48,6 +48,15 @@ class MobileBottomTabShellTests(unittest.TestCase):
         self.assertIn("if (spot.notes != null)", content)
         self.assertIn("if (spot.photoUrl != null)", content)
 
+    def test_map_tab_add_spot_fab_enters_pin_mode(self) -> None:
+        content = MAP_TAB_DART.read_text(encoding="utf-8")
+
+        self.assertIn("FloatingActionButton.extended", content)
+        self.assertIn("Text('Add Spot')", content)
+        self.assertIn("void _enterPinMode()", content)
+        self.assertIn("_isPinMode = true", content)
+        self.assertIn("Pin Mode active", content)
+
 
 if __name__ == "__main__":
     unittest.main()

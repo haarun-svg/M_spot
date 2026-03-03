@@ -79,7 +79,9 @@
   - ✅ Bottom sheet now shows title, area badge, tags, vibe, and conditionally renders notes and photo content when present.
 
 ### Add Spot flow
-- [ ] Add `Add Spot` FAB and enter Pin Mode.
+- [x] Add `Add Spot` FAB and enter Pin Mode.
+  - ✅ Added an `Add Spot` floating action button to `MapTab` so users can start the submission flow from the map surface.
+  - ✅ Wired FAB interaction to enter a visible Pin Mode state with in-context guidance and exit control.
 - [ ] Implement tap-to-place pin and drag-to-adjust behavior.
 - [ ] Build form sheet:
   - [ ] `title` required (2-60 chars)
