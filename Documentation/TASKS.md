@@ -86,7 +86,9 @@
   - ✅ Added Pin Mode map-surface interactions in `mobile/app/lib/screens/map_tab.dart` so tapping places a pin and dragging the marker adjusts its position in-place.
   - ✅ Added regression coverage in `infra/tests/test_mobile_bottom_tab_shell.py` to lock the tap-placement and drag-adjust wiring.
 - [ ] Build form sheet:
-  - [ ] `title` required (2-60 chars)
+  - [x] `title` required (2-60 chars)
+    - ✅ Added an Add Spot form sheet entry point from Pin Mode with a `Title` field and validator enforcing non-empty input.
+    - ✅ Enforced the 2-60 character constraint in `mobile/app/lib/screens/map_tab.dart` and locked it with regression assertions.
   - [ ] `vibe` required
   - [ ] optional `tags` (0-8)
   - [ ] optional `notes` (max 240)

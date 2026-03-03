@@ -106,6 +106,13 @@ class MapTab extends StatefulWidget {
 class _MapTabState extends State<MapTab> {
   bool _isPinMode = false;
   Offset? _pinOffset;
+  final TextEditingController _titleController = TextEditingController();
+
+  @override
+  void dispose() {
+    _titleController.dispose();
+    super.dispose();
+  }
 
   void _enterPinMode() {
     setState(() {
@@ -118,6 +125,78 @@ class _MapTabState extends State<MapTab> {
     setState(() {
       _isPinMode = false;
     });
+  }
+
+  void _openAddSpotFormSheet() {
+    if (_pinOffset == null) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Place a pin before continuing.')),
+      );
+      return;
+    }
+
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      builder: (BuildContext context) {
+        final GlobalKey<FormState> formKey = GlobalKey<FormState>();
+        return SafeArea(
+          child: Padding(
+            padding: EdgeInsets.fromLTRB(
+              20,
+              16,
+              20,
+              16 + MediaQuery.of(context).viewInsets.bottom,
+            ),
+            child: Form(
+              key: formKey,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: <Widget>[
+                  Text(
+                    'Add Spot Details',
+                    style: Theme.of(context).textTheme.titleLarge,
+                  ),
+                  const SizedBox(height: 12),
+                  TextFormField(
+                    controller: _titleController,
+                    textInputAction: TextInputAction.done,
+                    decoration: const InputDecoration(
+                      labelText: 'Title',
+                      hintText: 'e.g. Hatcher North Carrels',
+                    ),
+                    validator: (String? value) {
+                      final String trimmed = value?.trim() ?? '';
+                      if (trimmed.isEmpty) {
+                        return 'Title is required.';
+                      }
+
+                      if (trimmed.length < 2 || trimmed.length > 60) {
+                        return 'Title must be 2-60 characters.';
+                      }
+
+                      return null;
+                    },
+                  ),
+                  const SizedBox(height: 16),
+                  FilledButton(
+                    onPressed: () {
+                      if (!formKey.currentState!.validate()) {
+                        return;
+                      }
+
+                      Navigator.of(context).pop();
+                    },
+                    child: const Text('Save title'),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        );
+      },
+    );
   }
 
   Offset _clampOffset({
@@ -341,9 +420,11 @@ class _MapTabState extends State<MapTab> {
                     bottom: 16,
                     child: FloatingActionButton.extended(
                       heroTag: 'map-add-spot-fab',
-                      onPressed: _enterPinMode,
-                      icon: const Icon(Icons.add_location_alt_outlined),
-                      label: const Text('Add Spot'),
+                      onPressed: _isPinMode ? _openAddSpotFormSheet : _enterPinMode,
+                      icon: Icon(
+                        _isPinMode ? Icons.arrow_forward_rounded : Icons.add_location_alt_outlined,
+                      ),
+                      label: Text(_isPinMode ? 'Next' : 'Add Spot'),
                     ),
                   ),
                 ],

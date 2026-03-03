@@ -52,7 +52,7 @@ class MobileBottomTabShellTests(unittest.TestCase):
         content = MAP_TAB_DART.read_text(encoding="utf-8")
 
         self.assertIn("FloatingActionButton.extended", content)
-        self.assertIn("Text('Add Spot')", content)
+        self.assertIn("'Add Spot'", content)
         self.assertIn("void _enterPinMode()", content)
         self.assertIn("_isPinMode = true", content)
         self.assertIn("Pin Mode active", content)
@@ -65,6 +65,15 @@ class MobileBottomTabShellTests(unittest.TestCase):
         self.assertIn("void _dragPin", content)
         self.assertIn("onPanUpdate: (DragUpdateDetails details)", content)
         self.assertIn("Tap to place pin, drag to adjust", content)
+
+    def test_map_tab_add_spot_form_title_is_required(self) -> None:
+        content = MAP_TAB_DART.read_text(encoding="utf-8")
+
+        self.assertIn("void _openAddSpotFormSheet", content)
+        self.assertIn("TextFormField", content)
+        self.assertIn("labelText: 'Title'", content)
+        self.assertIn("Title is required.", content)
+        self.assertIn("Title must be 2-60 characters.", content)
 
 
 if __name__ == "__main__":
