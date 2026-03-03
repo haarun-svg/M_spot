@@ -107,11 +107,21 @@ class _MapTabState extends State<MapTab> {
   bool _isPinMode = false;
   Offset? _pinOffset;
   final TextEditingController _titleController = TextEditingController();
+  final TextEditingController _tagsController = TextEditingController();
 
   @override
   void dispose() {
     _titleController.dispose();
+    _tagsController.dispose();
     super.dispose();
+  }
+
+  List<String> _parseTagsInput(String rawInput) {
+    return rawInput
+        .split(',')
+        .map((String tag) => tag.trim())
+        .where((String tag) => tag.isNotEmpty)
+        .toList(growable: false);
   }
 
   void _enterPinMode() {
@@ -134,6 +144,9 @@ class _MapTabState extends State<MapTab> {
       );
       return;
     }
+
+    _titleController.clear();
+    _tagsController.clear();
 
     showModalBottomSheet<void>(
       context: context,
@@ -216,10 +229,36 @@ class _MapTabState extends State<MapTab> {
                           return null;
                         },
                       ),
+                      const SizedBox(height: 12),
+                      TextFormField(
+                        controller: _tagsController,
+                        textInputAction: TextInputAction.done,
+                        decoration: const InputDecoration(
+                          labelText: 'Tags (optional)',
+                          hintText: 'quiet, outlets, late_night',
+                        ),
+                        validator: (String? value) {
+                          final List<String> parsedTags = _parseTagsInput(
+                            value?.trim() ?? '',
+                          );
+                          if (parsedTags.length > 8) {
+                            return 'You can add up to 8 tags.';
+                          }
+
+                          return null;
+                        },
+                      ),
                       const SizedBox(height: 16),
                       FilledButton(
                         onPressed: () {
                           if (!formKey.currentState!.validate()) {
+                            return;
+                          }
+
+                          final List<String> parsedTags = _parseTagsInput(
+                            _tagsController.text,
+                          );
+                          if (parsedTags.length > 8) {
                             return;
                           }
 

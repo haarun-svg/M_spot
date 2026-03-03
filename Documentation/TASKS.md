@@ -92,7 +92,9 @@
   - [x] `vibe` required
     - ✅ Added a required `Vibe` dropdown to the Add Spot form sheet in `mobile/app/lib/screens/map_tab.dart` with MVP values (`low_key`, `moderate`, `crowded`).
     - ✅ Added validation messaging and regression assertions in `infra/tests/test_mobile_bottom_tab_shell.py` to enforce vibe selection before submit.
-  - [ ] optional `tags` (0-8)
+  - [x] optional `tags` (0-8)
+    - ✅ Added an optional `Tags` input in the Add Spot form sheet using comma-separated parsing so users can submit zero tags when preferred.
+    - ✅ Enforced the MVP max of 8 tags with validation feedback in `mobile/app/lib/screens/map_tab.dart` and regression coverage in `infra/tests/test_mobile_bottom_tab_shell.py`.
   - [ ] optional `notes` (max 240)
 - [ ] Submit to backend as `pending` with server timestamp.
 - [ ] Show submission success state ("Submitted for review.").

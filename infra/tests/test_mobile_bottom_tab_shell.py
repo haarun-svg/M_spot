@@ -85,6 +85,14 @@ class MobileBottomTabShellTests(unittest.TestCase):
         self.assertIn("value: 'crowded'", content)
         self.assertIn("Vibe is required.", content)
 
+    def test_map_tab_add_spot_form_tags_are_optional_max_eight(self) -> None:
+        content = MAP_TAB_DART.read_text(encoding="utf-8")
+
+        self.assertIn("_parseTagsInput", content)
+        self.assertIn("labelText: 'Tags (optional)'", content)
+        self.assertIn("You can add up to 8 tags.", content)
+        self.assertIn("parsedTags.length > 8", content)
+
 
 if __name__ == "__main__":
     unittest.main()
