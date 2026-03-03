@@ -2,7 +2,7 @@
 
 - [x] Always read `Documentation/M_Spot_PRD.md` and `Documentation/TASKS.md` at the start of every iteration.
 - [x] Implement exactly ONE unchecked task from `Documentation/TASKS.md` per iteration (in order).
-- [ ] After implementing it:
+- [x] After implementing it:
   - update `Documentation/TASKS.md` by marking it ✅ and adding a 1–2 line note
   - run the test command (create minimal tests first if none exist)
   - commit with message `task: <task name>`

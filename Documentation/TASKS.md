@@ -40,7 +40,9 @@
 
 ### Security baseline
 - [ ] Implement initial Firestore rules:
-  - [ ] Public read only for approved spots.
+  - [x] Public read only for approved spots.
+    - ✅ Updated `infra/firebase/firestore.rules` so only `studySpots` documents with `status == approved` are readable.
+    - ✅ Kept all writes and non-approved collections denied to preserve a default-secure baseline.
   - [ ] Public create for pending submissions and reports.
   - [ ] Admin-only updates for moderation/status fields.
 - [ ] Implement Storage rules for spot photo uploads.
