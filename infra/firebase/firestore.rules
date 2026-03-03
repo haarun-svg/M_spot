@@ -1,13 +1,53 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+    function isPendingStudySpotCreate() {
+      return request.resource.data.status == 'pending'
+        && request.resource.data.createdAt is timestamp
+        && request.resource.data.title is string
+        && request.resource.data.title.size() >= 2
+        && request.resource.data.title.size() <= 60
+        && request.resource.data.lat is number
+        && request.resource.data.lng is number
+        && request.resource.data.area in ['central', 'north', 'downtown']
+        && request.resource.data.vibe in ['low_key', 'moderate', 'crowded']
+        && request.resource.data.tags is list
+        && request.resource.data.tags.size() <= 8
+        && request.resource.data.reportCount == 0
+        && !('reviewedAt' in request.resource.data)
+        && !('reviewedBy' in request.resource.data)
+        && request.resource.data.keys().hasOnly([
+          'title',
+          'lat',
+          'lng',
+          'area',
+          'tags',
+          'vibe',
+          'notes',
+          'photoUrl',
+          'status',
+          'createdAt',
+          'reportCount',
+          'dedupeKey'
+        ]);
+    }
+
+    function isReportCreate() {
+      return request.resource.data.spotId is string
+        && request.resource.data.reason in ['spam', 'duplicate', 'inappropriate', 'wrong_location', 'other']
+        && request.resource.data.createdAt is timestamp
+        && request.resource.data.keys().hasOnly(['spotId', 'reason', 'details', 'createdAt']);
+    }
+
     match /studySpots/{spotId} {
       allow read: if resource.data.status == 'approved';
-      allow write: if false;
+      allow create: if isPendingStudySpotCreate();
+      allow update, delete: if false;
     }
 
     match /reports/{reportId} {
-      allow read, write: if false;
+      allow create: if isReportCreate();
+      allow read, update, delete: if false;
     }
 
     match /{document=**} {

@@ -43,7 +43,9 @@
   - [x] Public read only for approved spots.
     - ✅ Updated `infra/firebase/firestore.rules` so only `studySpots` documents with `status == approved` are readable.
     - ✅ Kept all writes and non-approved collections denied to preserve a default-secure baseline.
-  - [ ] Public create for pending submissions and reports.
+  - [x] Public create for pending submissions and reports.
+    - ✅ Updated `infra/firebase/firestore.rules` to allow public `create` on `studySpots` only when submissions are `pending` and constrained to MVP-safe field/value checks.
+    - ✅ Added `infra/scripts/verify_firestore_rules_baseline.py` to validate approved-read, pending-create, and report-create rules behavior in automated checks.
   - [ ] Admin-only updates for moderation/status fields.
 - [ ] Implement Storage rules for spot photo uploads.
 - [ ] Add automated rules tests for allowed/denied cases.
