@@ -25,9 +25,14 @@ def main() -> int:
         "allow read: if resource.data.status == 'approved';",
         "allow create: if isPendingStudySpotCreate();",
         "request.resource.data.status == 'pending'",
+        "request.auth != null && request.auth.token.admin == true",
+        "allow update: if isAdminModerationUpdate();",
+        "request.resource.data.diff(resource.data).changedKeys().hasOnly([",
+        "request.resource.data.status in ['approved', 'rejected', 'removed']",
         "allow create: if isReportCreate();",
         "request.resource.data.reason in ['spam', 'duplicate', 'inappropriate', 'wrong_location', 'other']",
         "allow read, update, delete: if false;",
+        "allow delete: if false;",
     ]
 
     missing = [snippet for snippet in required_snippets if snippet not in rules_text]

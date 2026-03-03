@@ -39,14 +39,18 @@
   - ✅ Added `infra/scripts/verify_seed_fixtures.py` to validate fixture schema constraints, enum usage, ID references, and timestamp formatting.
 
 ### Security baseline
-- [ ] Implement initial Firestore rules:
+- [x] Implement initial Firestore rules:
+  - ✅ Completed all MVP baseline rule paths for approved reads, pending/report creates, and admin-gated moderation updates.
+  - ✅ Locked `studySpots` updates to admin claim holders and restricted changes to moderation/status fields only.
   - [x] Public read only for approved spots.
     - ✅ Updated `infra/firebase/firestore.rules` so only `studySpots` documents with `status == approved` are readable.
     - ✅ Kept all writes and non-approved collections denied to preserve a default-secure baseline.
   - [x] Public create for pending submissions and reports.
     - ✅ Updated `infra/firebase/firestore.rules` to allow public `create` on `studySpots` only when submissions are `pending` and constrained to MVP-safe field/value checks.
     - ✅ Added `infra/scripts/verify_firestore_rules_baseline.py` to validate approved-read, pending-create, and report-create rules behavior in automated checks.
-  - [ ] Admin-only updates for moderation/status fields.
+  - [x] Admin-only updates for moderation/status fields.
+    - ✅ Added `isAdminModerationUpdate()` in `infra/firebase/firestore.rules` to require an admin custom claim and limit mutable fields to `status`, `reviewedAt`, and `reviewedBy`.
+    - ✅ Extended `infra/scripts/verify_firestore_rules_baseline.py` with assertions for admin-claim checks and moderation-only update gating.
 - [ ] Implement Storage rules for spot photo uploads.
 - [ ] Add automated rules tests for allowed/denied cases.
 

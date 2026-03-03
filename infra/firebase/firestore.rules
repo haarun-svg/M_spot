@@ -1,6 +1,10 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null && request.auth.token.admin == true;
+    }
+
     function isPendingStudySpotCreate() {
       return request.resource.data.status == 'pending'
         && request.resource.data.createdAt is timestamp
@@ -32,6 +36,19 @@ service cloud.firestore {
         ]);
     }
 
+    function isAdminModerationUpdate() {
+      return isAdmin()
+        && request.resource.data.diff(resource.data).changedKeys().hasOnly([
+          'status',
+          'reviewedAt',
+          'reviewedBy'
+        ])
+        && request.resource.data.status in ['approved', 'rejected', 'removed']
+        && request.resource.data.reviewedAt is timestamp
+        && request.resource.data.reviewedBy is string
+        && request.resource.data.reviewedBy.size() > 0;
+    }
+
     function isReportCreate() {
       return request.resource.data.spotId is string
         && request.resource.data.reason in ['spam', 'duplicate', 'inappropriate', 'wrong_location', 'other']
@@ -42,7 +59,8 @@ service cloud.firestore {
     match /studySpots/{spotId} {
       allow read: if resource.data.status == 'approved';
       allow create: if isPendingStudySpotCreate();
-      allow update, delete: if false;
+      allow update: if isAdminModerationUpdate();
+      allow delete: if false;
     }
 
     match /reports/{reportId} {
