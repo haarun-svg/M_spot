@@ -34,7 +34,9 @@
 - [x] Add required Firestore indexes (`status`, `area`, `createdAt`, moderation views).
   - ✅ Added composite indexes in `infra/firebase/firestore.indexes.json` for approved-map reads, area-filtered sorting, and moderation queues.
   - ✅ Added `infra/scripts/verify_firestore_indexes.py` to enforce required index coverage in CI/local checks.
-- [ ] Create seed/dev fixtures for spot and report test data.
+- [x] Create seed/dev fixtures for spot and report test data.
+  - ✅ Added `infra/firebase/dev_seed.fixtures.json` with realistic `studySpots` and `reports` dev seed records that cover pending/approved/rejected moderation states.
+  - ✅ Added `infra/scripts/verify_seed_fixtures.py` to validate fixture schema constraints, enum usage, ID references, and timestamp formatting.
 
 ### Security baseline
 - [ ] Implement initial Firestore rules:

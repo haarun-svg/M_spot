@@ -1,0 +1,82 @@
+{
+  "studySpots": [
+    {
+      "id": "spot_shapiro_01",
+      "title": "Shapiro Quiet Corner",
+      "lat": 42.27604,
+      "lng": -83.73822,
+      "area": "central",
+      "tags": ["quiet", "outlets", "late_hours"],
+      "vibe": "low_key",
+      "notes": "Back wall tables usually have outlets and lower foot traffic after 7pm.",
+      "status": "approved",
+      "createdAt": "2026-01-12T15:20:00Z",
+      "dedupeKey": "shapiro-quiet-corner-42.27604--83.73822",
+      "reportCount": 0
+    },
+    {
+      "id": "spot_duderstadt_01",
+      "title": "Duderstadt Atrium Tables",
+      "lat": 42.29241,
+      "lng": -83.71537,
+      "area": "north",
+      "tags": ["group_friendly", "bright", "food_nearby"],
+      "vibe": "moderate",
+      "status": "pending",
+      "createdAt": "2026-01-20T18:05:00Z",
+      "dedupeKey": "duderstadt-atrium-tables-42.29241--83.71537",
+      "reportCount": 0
+    },
+    {
+      "id": "spot_berts_01",
+      "title": "Bert's Reading Loft",
+      "lat": 42.27863,
+      "lng": -83.73911,
+      "area": "central",
+      "tags": ["quiet", "natural_light"],
+      "vibe": "low_key",
+      "status": "rejected",
+      "createdAt": "2026-01-17T12:40:00Z",
+      "reviewedAt": "2026-01-18T09:10:00Z",
+      "reviewedBy": "admin@mspot.dev",
+      "dedupeKey": "berts-reading-loft-42.27863--83.73911",
+      "reportCount": 1
+    },
+    {
+      "id": "spot_cafevita_01",
+      "title": "Cafe Vita Window Bar",
+      "lat": 42.28087,
+      "lng": -83.74801,
+      "area": "downtown",
+      "tags": ["coffee", "busy", "street_view"],
+      "vibe": "crowded",
+      "photoUrl": "https://storage.googleapis.com/mspot-dev/spotPhotos/spot_cafevita_01/sample.jpg",
+      "status": "approved",
+      "createdAt": "2026-01-14T21:35:00Z",
+      "dedupeKey": "cafe-vita-window-bar-42.28087--83.74801",
+      "reportCount": 2
+    }
+  ],
+  "reports": [
+    {
+      "id": "report_1001",
+      "spotId": "spot_cafevita_01",
+      "reason": "wrong_location",
+      "details": "Pin seems one block east of the cafe entrance.",
+      "createdAt": "2026-01-16T10:03:00Z"
+    },
+    {
+      "id": "report_1002",
+      "spotId": "spot_cafevita_01",
+      "reason": "spam",
+      "createdAt": "2026-01-16T10:12:00Z"
+    },
+    {
+      "id": "report_1003",
+      "spotId": "spot_berts_01",
+      "reason": "duplicate",
+      "details": "Likely duplicate of an existing Shapiro entry.",
+      "createdAt": "2026-01-17T07:55:00Z"
+    }
+  ]
+}
