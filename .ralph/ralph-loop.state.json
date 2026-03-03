@@ -1,13 +1,14 @@
 {
   "active": true,
-  "iteration": 10,
+  "iteration": 1,
   "minIterations": 1,
-  "maxIterations": 20,
-  "completionPromise": "COMPLETE",
+  "maxIterations": 1,
+  "completionPromise": "NEVER_COMPLETE",
+  "abortPromise": "MSPOT_ABORT_9f3c2",
   "tasksMode": true,
   "taskPromise": "READY_FOR_NEXT_TASK",
-  "prompt": "Read:\n- Documentation/M_Spot_PRD.md\n- Documentation/TASKS.md\n\nCRITICAL:\n- Do NOT output the completion promise unless ALL tasks in Documentation/TASKS.md are marked ✅ and you have created a real test command that runs and exits 0.\n- You must update Documentation/TASKS.md as the single source of truth.\n- If a referenced file is missing, fix the prompt assumptions and continue using the correct file paths.\n\nIteration rules:\n- Exactly ONE task per iteration.\n- End every iteration by:\n  (1) updating Documentation/TASKS.md with ✅ + 1–2 line note,\n  (2) running the test command,\n  (3) committing with message 'task: <task name>'.\n\nCompletion proof required before promise:\n- Print:\n  - the exact test command you ran\n  - its exit code\n  - the final TASKS.md section showing all ✅\nOnly then output: <promise>MSPOT_DONE_9f3c2</promise>",
-  "startedAt": "2026-03-03T21:52:45.352Z",
+  "prompt": "Read Documentation/M_Spot_PRD.md and Documentation/TASKS.md. Implement exactly ONE next unchecked task (in order). Update Documentation/TASKS.md with ✅ + note. Run tests (or create minimal test runner first). Commit. Then output <promise>READY_FOR_NEXT_TASK</promise>.",
+  "startedAt": "2026-03-03T22:29:00.631Z",
   "model": "",
   "agent": "opencode"
 }
