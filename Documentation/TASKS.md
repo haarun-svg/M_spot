@@ -65,7 +65,9 @@
 **Goal:** User submits pending spot -> admin approves -> spot appears on public map.
 
 ### Mobile app core
-- [ ] Build bottom-tab shell: `Map`, `Favorites`, `More`.
+- [x] Build bottom-tab shell: `Map`, `Favorites`, `More`.
+  - ✅ Added `mobile/app/lib/main.dart` with a stateful `MainTabShell` using `NavigationBar` + `IndexedStack` for the three MVP tabs.
+  - ✅ Added initial tab screen widgets under `mobile/app/lib/screens/` and a regression test `infra/tests/test_mobile_bottom_tab_shell.py` for shell/tab presence.
 - [ ] Build Map tab with UMich-centered default viewport.
 - [ ] Query and render approved spots (`status == approved`).
 - [ ] Build spot detail bottom sheet (title, area, tags, vibe, notes/photo when present).
