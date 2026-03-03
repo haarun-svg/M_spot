@@ -89,7 +89,9 @@
   - [x] `title` required (2-60 chars)
     - ✅ Added an Add Spot form sheet entry point from Pin Mode with a `Title` field and validator enforcing non-empty input.
     - ✅ Enforced the 2-60 character constraint in `mobile/app/lib/screens/map_tab.dart` and locked it with regression assertions.
-  - [ ] `vibe` required
+  - [x] `vibe` required
+    - ✅ Added a required `Vibe` dropdown to the Add Spot form sheet in `mobile/app/lib/screens/map_tab.dart` with MVP values (`low_key`, `moderate`, `crowded`).
+    - ✅ Added validation messaging and regression assertions in `infra/tests/test_mobile_bottom_tab_shell.py` to enforce vibe selection before submit.
   - [ ] optional `tags` (0-8)
   - [ ] optional `notes` (max 240)
 - [ ] Submit to backend as `pending` with server timestamp.

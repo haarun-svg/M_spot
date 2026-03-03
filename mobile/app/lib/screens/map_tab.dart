@@ -140,60 +140,99 @@ class _MapTabState extends State<MapTab> {
       isScrollControlled: true,
       builder: (BuildContext context) {
         final GlobalKey<FormState> formKey = GlobalKey<FormState>();
-        return SafeArea(
-          child: Padding(
-            padding: EdgeInsets.fromLTRB(
-              20,
-              16,
-              20,
-              16 + MediaQuery.of(context).viewInsets.bottom,
-            ),
-            child: Form(
-              key: formKey,
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: <Widget>[
-                  Text(
-                    'Add Spot Details',
-                    style: Theme.of(context).textTheme.titleLarge,
-                  ),
-                  const SizedBox(height: 12),
-                  TextFormField(
-                    controller: _titleController,
-                    textInputAction: TextInputAction.done,
-                    decoration: const InputDecoration(
-                      labelText: 'Title',
-                      hintText: 'e.g. Hatcher North Carrels',
-                    ),
-                    validator: (String? value) {
-                      final String trimmed = value?.trim() ?? '';
-                      if (trimmed.isEmpty) {
-                        return 'Title is required.';
-                      }
+        String? selectedVibe;
+        return StatefulBuilder(
+          builder: (BuildContext context, StateSetter setModalState) {
+            return SafeArea(
+              child: Padding(
+                padding: EdgeInsets.fromLTRB(
+                  20,
+                  16,
+                  20,
+                  16 + MediaQuery.of(context).viewInsets.bottom,
+                ),
+                child: Form(
+                  key: formKey,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: <Widget>[
+                      Text(
+                        'Add Spot Details',
+                        style: Theme.of(context).textTheme.titleLarge,
+                      ),
+                      const SizedBox(height: 12),
+                      TextFormField(
+                        controller: _titleController,
+                        textInputAction: TextInputAction.done,
+                        decoration: const InputDecoration(
+                          labelText: 'Title',
+                          hintText: 'e.g. Hatcher North Carrels',
+                        ),
+                        validator: (String? value) {
+                          final String trimmed = value?.trim() ?? '';
+                          if (trimmed.isEmpty) {
+                            return 'Title is required.';
+                          }
 
-                      if (trimmed.length < 2 || trimmed.length > 60) {
-                        return 'Title must be 2-60 characters.';
-                      }
+                          if (trimmed.length < 2 || trimmed.length > 60) {
+                            return 'Title must be 2-60 characters.';
+                          }
 
-                      return null;
-                    },
-                  ),
-                  const SizedBox(height: 16),
-                  FilledButton(
-                    onPressed: () {
-                      if (!formKey.currentState!.validate()) {
-                        return;
-                      }
+                          return null;
+                        },
+                      ),
+                      const SizedBox(height: 12),
+                      DropdownButtonFormField<String>(
+                        value: selectedVibe,
+                        decoration: const InputDecoration(
+                          labelText: 'Vibe',
+                          hintText: 'Select vibe',
+                        ),
+                        items: const <DropdownMenuItem<String>>[
+                          DropdownMenuItem<String>(
+                            value: 'low_key',
+                            child: Text('Low-key'),
+                          ),
+                          DropdownMenuItem<String>(
+                            value: 'moderate',
+                            child: Text('Moderate'),
+                          ),
+                          DropdownMenuItem<String>(
+                            value: 'crowded',
+                            child: Text('Crowded'),
+                          ),
+                        ],
+                        onChanged: (String? value) {
+                          setModalState(() {
+                            selectedVibe = value;
+                          });
+                        },
+                        validator: (String? value) {
+                          if (value == null || value.isEmpty) {
+                            return 'Vibe is required.';
+                          }
 
-                      Navigator.of(context).pop();
-                    },
-                    child: const Text('Save title'),
+                          return null;
+                        },
+                      ),
+                      const SizedBox(height: 16),
+                      FilledButton(
+                        onPressed: () {
+                          if (!formKey.currentState!.validate()) {
+                            return;
+                          }
+
+                          Navigator.of(context).pop();
+                        },
+                        child: const Text('Save details'),
+                      ),
+                    ],
                   ),
-                ],
+                ),
               ),
-            ),
-          ),
+            );
+          },
         );
       },
     );

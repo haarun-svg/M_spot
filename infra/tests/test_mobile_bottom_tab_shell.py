@@ -75,6 +75,16 @@ class MobileBottomTabShellTests(unittest.TestCase):
         self.assertIn("Title is required.", content)
         self.assertIn("Title must be 2-60 characters.", content)
 
+    def test_map_tab_add_spot_form_vibe_is_required(self) -> None:
+        content = MAP_TAB_DART.read_text(encoding="utf-8")
+
+        self.assertIn("DropdownButtonFormField<String>", content)
+        self.assertIn("labelText: 'Vibe'", content)
+        self.assertIn("value: 'low_key'", content)
+        self.assertIn("value: 'moderate'", content)
+        self.assertIn("value: 'crowded'", content)
+        self.assertIn("Vibe is required.", content)
+
 
 if __name__ == "__main__":
     unittest.main()
