@@ -54,7 +54,9 @@
 - [x] Implement Storage rules for spot photo uploads.
   - ✅ Updated `infra/firebase/storage.rules` to allow constrained public photo uploads only under `spotPhotos/{spotId}/{photoFilename}` with image MIME, file-size, and filename/path validation.
   - ✅ Added `infra/scripts/verify_storage_rules_baseline.py` so CI/local checks can enforce the storage upload guardrails and default-deny fallback.
-- [ ] Add automated rules tests for allowed/denied cases.
+- [x] Add automated rules tests for allowed/denied cases.
+  - ✅ Added `infra/tests/test_rules_allowed_denied.py` with automated allowed/denied contract tests for Firestore and Storage rule paths.
+  - ✅ Covered public-allowed paths and explicit-deny guardrails so regressions are caught by a repeatable test command.
 
 ---
 
