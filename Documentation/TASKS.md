@@ -82,7 +82,9 @@
 - [x] Add `Add Spot` FAB and enter Pin Mode.
   - ✅ Added an `Add Spot` floating action button to `MapTab` so users can start the submission flow from the map surface.
   - ✅ Wired FAB interaction to enter a visible Pin Mode state with in-context guidance and exit control.
-- [ ] Implement tap-to-place pin and drag-to-adjust behavior.
+- [x] Implement tap-to-place pin and drag-to-adjust behavior.
+  - ✅ Added Pin Mode map-surface interactions in `mobile/app/lib/screens/map_tab.dart` so tapping places a pin and dragging the marker adjusts its position in-place.
+  - ✅ Added regression coverage in `infra/tests/test_mobile_bottom_tab_shell.py` to lock the tap-placement and drag-adjust wiring.
 - [ ] Build form sheet:
   - [ ] `title` required (2-60 chars)
   - [ ] `vibe` required

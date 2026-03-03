@@ -105,10 +105,12 @@ class MapTab extends StatefulWidget {
 
 class _MapTabState extends State<MapTab> {
   bool _isPinMode = false;
+  Offset? _pinOffset;
 
   void _enterPinMode() {
     setState(() {
       _isPinMode = true;
+      _pinOffset ??= const Offset(140, 120);
     });
   }
 
@@ -116,6 +118,54 @@ class _MapTabState extends State<MapTab> {
     setState(() {
       _isPinMode = false;
     });
+  }
+
+  Offset _clampOffset({
+    required Offset offset,
+    required Size mapSize,
+  }) {
+    final double clampedX = offset.dx.clamp(0.0, mapSize.width).toDouble();
+    final double clampedY = offset.dy.clamp(0.0, mapSize.height).toDouble();
+    return Offset(clampedX, clampedY);
+  }
+
+  void _placePin({
+    required TapDownDetails details,
+    required Size mapSize,
+  }) {
+    if (!_isPinMode) {
+      return;
+    }
+
+    setState(() {
+      _pinOffset = _clampOffset(offset: details.localPosition, mapSize: mapSize);
+    });
+  }
+
+  void _dragPin({
+    required DragUpdateDetails details,
+    required Size mapSize,
+  }) {
+    final Offset? currentPin = _pinOffset;
+    if (!_isPinMode || currentPin == null) {
+      return;
+    }
+
+    setState(() {
+      _pinOffset = _clampOffset(
+        offset: currentPin + details.delta,
+        mapSize: mapSize,
+      );
+    });
+  }
+
+  String _pinCoordinates() {
+    final Offset? pin = _pinOffset;
+    if (pin == null) {
+      return '--';
+    }
+
+    return '${pin.dx.toStringAsFixed(0)} x ${pin.dy.toStringAsFixed(0)}';
   }
 
   @override
@@ -185,7 +235,61 @@ class _MapTabState extends State<MapTab> {
                               'Lat: 42.2780, Lng: -83.7382 | Zoom: 14.0',
                               textAlign: TextAlign.center,
                             ),
-                            const SizedBox(height: 16),
+                            const SizedBox(height: 12),
+                            LayoutBuilder(
+                              builder: (BuildContext context, BoxConstraints constraints) {
+                                final Size mapSize = Size(constraints.maxWidth, 220);
+                                final Offset? pinOffset = _pinOffset;
+                                return GestureDetector(
+                                  onTapDown: (TapDownDetails details) {
+                                    _placePin(details: details, mapSize: mapSize);
+                                  },
+                                  child: Container(
+                                    height: mapSize.height,
+                                    decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(14),
+                                      color: const Color(0xFFF1F5F9),
+                                      border: Border.all(color: const Color(0xFFBFDBFE)),
+                                    ),
+                                    child: Stack(
+                                      children: <Widget>[
+                                        const Positioned(
+                                          left: 12,
+                                          top: 10,
+                                          child: Text('Tap to place pin, drag to adjust'),
+                                        ),
+                                        const Positioned(
+                                          left: 12,
+                                          bottom: 10,
+                                          child: Text('Pin Mode only', style: TextStyle(fontSize: 12)),
+                                        ),
+                                        if (pinOffset != null)
+                                          Positioned(
+                                            left: pinOffset.dx - 18,
+                                            top: pinOffset.dy - 36,
+                                            child: GestureDetector(
+                                              onPanUpdate: (DragUpdateDetails details) {
+                                                _dragPin(details: details, mapSize: mapSize);
+                                              },
+                                              child: const Icon(
+                                                Icons.location_pin,
+                                                size: 36,
+                                                color: Color(0xFFDC2626),
+                                              ),
+                                            ),
+                                          ),
+                                      ],
+                                    ),
+                                  ),
+                                );
+                              },
+                            ),
+                            if (_isPinMode)
+                              Padding(
+                                padding: const EdgeInsets.only(top: 8),
+                                child: Text('Selected pin: ${_pinCoordinates()}'),
+                              ),
+                            const SizedBox(height: 12),
                             Text('Approved spots: ${approvedSpots.length}'),
                             const SizedBox(height: 8),
                             for (final StudySpot spot in approvedSpots)
@@ -223,7 +327,7 @@ class _MapTabState extends State<MapTab> {
                           leading: const Icon(Icons.place_outlined),
                           title: const Text('Pin Mode active'),
                           subtitle: const Text(
-                            'Tap the map to place your study spot pin.',
+                            'Tap to place your pin, then drag to adjust.',
                           ),
                           trailing: IconButton(
                             onPressed: _exitPinMode,

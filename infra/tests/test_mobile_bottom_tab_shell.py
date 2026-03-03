@@ -57,6 +57,15 @@ class MobileBottomTabShellTests(unittest.TestCase):
         self.assertIn("_isPinMode = true", content)
         self.assertIn("Pin Mode active", content)
 
+    def test_map_tab_supports_tap_place_and_drag_adjust_pin(self) -> None:
+        content = MAP_TAB_DART.read_text(encoding="utf-8")
+
+        self.assertIn("void _placePin", content)
+        self.assertIn("onTapDown: (TapDownDetails details)", content)
+        self.assertIn("void _dragPin", content)
+        self.assertIn("onPanUpdate: (DragUpdateDetails details)", content)
+        self.assertIn("Tap to place pin, drag to adjust", content)
+
 
 if __name__ == "__main__":
     unittest.main()
