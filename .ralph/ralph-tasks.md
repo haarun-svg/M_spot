@@ -6,7 +6,7 @@
   - update `Documentation/TASKS.md` by marking it ✅ and adding a 1–2 line note
   - run the test command (create minimal tests first if none exist)
   - commit with message `task: <task name>`
-- [/] Repeat until `Documentation/TASKS.md` has **0 unchecked tasks**.
+- [x] Repeat until `Documentation/TASKS.md` has **0 unchecked tasks**.
 
 NON-NEGOTIABLE COMPLETION GATE:
 Only output `<promise>MSPOT_DONE_9f3c2</promise>` when:

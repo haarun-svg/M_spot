@@ -4,6 +4,7 @@ import unittest
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 MAIN_DART = REPO_ROOT / "mobile" / "app" / "lib" / "main.dart"
+MAP_TAB_DART = REPO_ROOT / "mobile" / "app" / "lib" / "screens" / "map_tab.dart"
 
 
 class MobileBottomTabShellTests(unittest.TestCase):
@@ -20,6 +21,14 @@ class MobileBottomTabShellTests(unittest.TestCase):
         required_tabs = ["MapTab()", "FavoritesTab()", "MoreTab()"]
         for tab in required_tabs:
             self.assertIn(tab, content)
+
+    def test_map_tab_has_umich_default_viewport(self) -> None:
+        content = MAP_TAB_DART.read_text(encoding="utf-8")
+
+        self.assertIn("const MapViewport kUmichDefaultViewport", content)
+        self.assertIn("latitude: 42.2780", content)
+        self.assertIn("longitude: -83.7382", content)
+        self.assertIn("zoom: 14.0", content)
 
 
 if __name__ == "__main__":

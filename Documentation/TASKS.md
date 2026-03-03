@@ -68,7 +68,9 @@
 - [x] Build bottom-tab shell: `Map`, `Favorites`, `More`.
   - ✅ Added `mobile/app/lib/main.dart` with a stateful `MainTabShell` using `NavigationBar` + `IndexedStack` for the three MVP tabs.
   - ✅ Added initial tab screen widgets under `mobile/app/lib/screens/` and a regression test `infra/tests/test_mobile_bottom_tab_shell.py` for shell/tab presence.
-- [ ] Build Map tab with UMich-centered default viewport.
+- [x] Build Map tab with UMich-centered default viewport.
+  - ✅ Replaced the placeholder map tab with a structured map surface scaffold and locked a UMich default viewport constant (`42.2780, -83.7382`, zoom `14.0`).
+  - ✅ Added regression coverage in `infra/tests/test_mobile_bottom_tab_shell.py` to enforce the viewport defaults in source.
 - [ ] Query and render approved spots (`status == approved`).
 - [ ] Build spot detail bottom sheet (title, area, tags, vibe, notes/photo when present).
 
