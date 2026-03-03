@@ -95,7 +95,9 @@
   - [x] optional `tags` (0-8)
     - ✅ Added an optional `Tags` input in the Add Spot form sheet using comma-separated parsing so users can submit zero tags when preferred.
     - ✅ Enforced the MVP max of 8 tags with validation feedback in `mobile/app/lib/screens/map_tab.dart` and regression coverage in `infra/tests/test_mobile_bottom_tab_shell.py`.
-  - [ ] optional `notes` (max 240)
+  - [x] optional `notes` (max 240)
+    - ✅ Added an optional multiline `Notes` field to the Add Spot form sheet in `mobile/app/lib/screens/map_tab.dart`.
+    - ✅ Enforced the 240-character cap with validation feedback and regression assertions in `infra/tests/test_mobile_bottom_tab_shell.py`.
 - [ ] Submit to backend as `pending` with server timestamp.
 - [ ] Show submission success state ("Submitted for review.").
 

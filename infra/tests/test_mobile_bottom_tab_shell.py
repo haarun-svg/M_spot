@@ -93,6 +93,14 @@ class MobileBottomTabShellTests(unittest.TestCase):
         self.assertIn("You can add up to 8 tags.", content)
         self.assertIn("parsedTags.length > 8", content)
 
+    def test_map_tab_add_spot_form_notes_are_optional_max_240(self) -> None:
+        content = MAP_TAB_DART.read_text(encoding="utf-8")
+
+        self.assertIn("labelText: 'Notes (optional)'", content)
+        self.assertIn("maxLength: 240", content)
+        self.assertIn("Notes must be 240 characters or fewer.", content)
+        self.assertIn("notes.length > 240", content)
+
 
 if __name__ == "__main__":
     unittest.main()

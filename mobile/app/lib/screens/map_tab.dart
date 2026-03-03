@@ -108,11 +108,13 @@ class _MapTabState extends State<MapTab> {
   Offset? _pinOffset;
   final TextEditingController _titleController = TextEditingController();
   final TextEditingController _tagsController = TextEditingController();
+  final TextEditingController _notesController = TextEditingController();
 
   @override
   void dispose() {
     _titleController.dispose();
     _tagsController.dispose();
+    _notesController.dispose();
     super.dispose();
   }
 
@@ -147,6 +149,7 @@ class _MapTabState extends State<MapTab> {
 
     _titleController.clear();
     _tagsController.clear();
+    _notesController.clear();
 
     showModalBottomSheet<void>(
       context: context,
@@ -248,6 +251,25 @@ class _MapTabState extends State<MapTab> {
                           return null;
                         },
                       ),
+                      const SizedBox(height: 12),
+                      TextFormField(
+                        controller: _notesController,
+                        textInputAction: TextInputAction.done,
+                        maxLength: 240,
+                        maxLines: 4,
+                        decoration: const InputDecoration(
+                          labelText: 'Notes (optional)',
+                          hintText: 'Any context about noise, outlets, or seating',
+                        ),
+                        validator: (String? value) {
+                          final String trimmed = value?.trim() ?? '';
+                          if (trimmed.length > 240) {
+                            return 'Notes must be 240 characters or fewer.';
+                          }
+
+                          return null;
+                        },
+                      ),
                       const SizedBox(height: 16),
                       FilledButton(
                         onPressed: () {
@@ -259,6 +281,11 @@ class _MapTabState extends State<MapTab> {
                             _tagsController.text,
                           );
                           if (parsedTags.length > 8) {
+                            return;
+                          }
+
+                          final String notes = _notesController.text.trim();
+                          if (notes.length > 240) {
                             return;
                           }
 
