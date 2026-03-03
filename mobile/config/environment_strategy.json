@@ -1,0 +1,20 @@
+{
+  "flavors": ["dev", "prod"],
+  "defaultFlavor": "dev",
+  "firebaseProjectAliases": {
+    "dev": "mspot-dev",
+    "prod": "mspot-prod"
+  },
+  "dartDefineFiles": {
+    "dev": "mobile/config/env/dev.json",
+    "prod": "mobile/config/env/prod.json"
+  },
+  "firebaseOptionsOutputs": {
+    "dev": "mobile/lib/firebase/firebase_options_dev.dart",
+    "prod": "mobile/lib/firebase/firebase_options_prod.dart"
+  },
+  "flutterRunExamples": {
+    "dev": "flutter run --flavor dev --dart-define-from-file=mobile/config/env/dev.json",
+    "prod": "flutter run --flavor prod --dart-define-from-file=mobile/config/env/prod.json"
+  }
+}

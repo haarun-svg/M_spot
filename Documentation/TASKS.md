@@ -17,7 +17,9 @@
 - [x] Configure Firestore, Storage, Cloud Functions, and Firebase Auth.
   - ✅ Added root `firebase.json` wiring for Firestore, Storage, Functions (Node 20), and local emulator ports.
   - ✅ Added baseline rules/indexes, Cloud Functions TS scaffold, auth provider config, and `verify_firebase_services_config.py` validation.
-- [ ] Define environment config strategy (Flutter flavors + per-env Firebase config).
+- [x] Define environment config strategy (Flutter flavors + per-env Firebase config).
+  - ✅ Added `mobile/config/environment_strategy.json` to lock flavor-to-project mapping, dart-define files, and Firebase output locations.
+  - ✅ Added `mobile/config/env/{dev,prod}.json` plus `infra/scripts/verify_mobile_env_config.py` to validate the strategy against `.firebaserc`.
 - [ ] Add CI pipelines for lint/test/build (mobile, admin, functions).
 
 ### Shared contracts & schema

@@ -1,0 +1,6 @@
+{
+  "APP_ENV": "dev",
+  "FIREBASE_PROJECT_ID": "mspot-dev",
+  "USE_FIREBASE_EMULATORS": true,
+  "MAP_DEFAULT_AREA": "umich"
+}
