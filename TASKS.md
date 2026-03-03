@@ -1,0 +1,211 @@
+# TASKS.md - MSpot Implementation Plan (Vertical Slice MVP)
+
+## How to use this file
+- Mark tasks complete as they ship.
+- Keep scope locked to MVP first; defer enhancements unless required for acceptance criteria.
+
+---
+
+## Phase 0 - Foundation & Architecture Baseline
+
+### Project setup
+- [ ] Initialize project structure: `mobile/`, `admin/`, `functions/`, `infra/`.
+- [ ] Set up Firebase projects (`dev`, `prod`) and access controls.
+- [ ] Configure Firestore, Storage, Cloud Functions, and Firebase Auth.
+- [ ] Define environment config strategy (Flutter flavors + per-env Firebase config).
+- [ ] Add CI pipelines for lint/test/build (mobile, admin, functions).
+
+### Shared contracts & schema
+- [ ] Define shared enums/constants: `area`, `vibe`, `status`, `reportReason`.
+- [ ] Finalize Firestore schema for `studySpots` and `reports`.
+- [ ] Add required Firestore indexes (`status`, `area`, `createdAt`, moderation views).
+- [ ] Create seed/dev fixtures for spot and report test data.
+
+### Security baseline
+- [ ] Implement initial Firestore rules:
+  - [ ] Public read only for approved spots.
+  - [ ] Public create for pending submissions and reports.
+  - [ ] Admin-only updates for moderation/status fields.
+- [ ] Implement Storage rules for spot photo uploads.
+- [ ] Add automated rules tests for allowed/denied cases.
+
+---
+
+## Phase 1 - Vertical Slice MVP (End-to-End Core Loop)
+
+**Goal:** User submits pending spot -> admin approves -> spot appears on public map.
+
+### Mobile app core
+- [ ] Build bottom-tab shell: `Map`, `Favorites`, `More`.
+- [ ] Build Map tab with UMich-centered default viewport.
+- [ ] Query and render approved spots (`status == approved`).
+- [ ] Build spot detail bottom sheet (title, area, tags, vibe, notes/photo when present).
+
+### Add Spot flow
+- [ ] Add `Add Spot` FAB and enter Pin Mode.
+- [ ] Implement tap-to-place pin and drag-to-adjust behavior.
+- [ ] Build form sheet:
+  - [ ] `title` required (2-60 chars)
+  - [ ] `vibe` required
+  - [ ] optional `tags` (0-8)
+  - [ ] optional `notes` (max 240)
+- [ ] Submit to backend as `pending` with server timestamp.
+- [ ] Show submission success state ("Submitted for review.").
+
+### Admin panel core
+- [ ] Implement admin login with Firebase Auth + allowlist email check.
+- [ ] Build pending queue list.
+- [ ] Build pending spot detail view with map preview.
+- [ ] Add moderation actions: Approve / Reject.
+- [ ] Persist moderation metadata (`reviewedAt`, `reviewedBy`, decision reason optional).
+
+### Vertical-slice validation
+- [ ] Validate full loop in dev:
+  - [ ] Submit pending spot from mobile.
+  - [ ] Approve in admin panel.
+  - [ ] Confirm spot appears in public approved query/map.
+
+---
+
+## Phase 2 - MVP Feature Completion (PRD Acceptance Criteria)
+
+### Map UX completion
+- [ ] Add marker clustering for zoomed-out states.
+- [ ] Add filter chips: `All`, `Central`, `North`, `Downtown`.
+- [ ] Implement optional recenter control.
+- [ ] Ensure filter + clustering interaction is stable and performant.
+
+### Media + favorites + reporting
+- [ ] Implement optional single photo upload (`0-1`) to Storage.
+- [ ] Persist `photoUrl` in `studySpots`.
+- [ ] Implement local favorites storage (`spotId[]` on device).
+- [ ] Build Favorites tab list from local IDs.
+- [ ] Handle unavailable/removed favorited spots with `Unavailable` state + unfavorite action.
+- [ ] Build report flow:
+  - [ ] Report action from spot detail
+  - [ ] Reason picker (`spam`, `duplicate`, `inappropriate`, `wrong_location`, `other`)
+  - [ ] Optional details
+  - [ ] Create `reports` record
+  - [ ] Increment `reportCount` atomically
+
+### More tab + app polish
+- [ ] Build More tab screens: dark mode toggle, about, data disclaimer, contact/report issue link.
+- [ ] Add loading/empty/error states across map, detail, submit, favorites, reporting.
+- [ ] Add retry UX for transient network failures.
+- [ ] Prevent accidental duplicate submits on slow networks.
+
+### Acceptance pass
+- [ ] Run complete acceptance checklist from PRD section 13.
+- [ ] Log gaps and fix blockers before phase close.
+
+---
+
+## Phase 3 - Moderation, Safety, and Abuse Hardening
+
+### Moderation automation
+- [ ] Add profanity filtering for `title` and `notes` at submission.
+- [ ] Add duplicate detection heuristic (`~25m` + title similarity).
+- [ ] Store duplicate suspicion flag for admin review.
+- [ ] Add optional out-of-bounds flag via campus bounding box.
+- [ ] Add image moderation flagging workflow (no auto-approve).
+
+### Admin moderation UX
+- [ ] Display moderation flags in admin queue/detail.
+- [ ] Support reject/remove with reason capture.
+- [ ] Add simple moderation audit view (who changed what and when).
+
+### Abuse prevention
+- [ ] Enable Firebase App Check for app clients.
+- [ ] Add anonymous submit/report rate limiting in Cloud Functions.
+- [ ] Add quota safeguards for photo upload abuse.
+- [ ] Add idempotency/duplicate request protection for reports/submissions.
+- [ ] Add cleanup job for orphaned photo files.
+
+---
+
+## Phase 4 - Release Readiness & Operations
+
+### Quality and performance
+- [ ] Add smoke tests for key user journeys (browse, submit, approve, favorite, report).
+- [ ] Validate map performance under larger approved datasets.
+- [ ] Test denied location permission and offline/poor-network behavior.
+- [ ] Test no-photo and malformed-input paths thoroughly.
+
+### Observability
+- [ ] Instrument analytics events:
+  - [ ] `map_opened`
+  - [ ] `marker_tapped`
+  - [ ] `add_spot_started`
+  - [ ] `pin_placed`
+  - [ ] `submit_success` / `submit_failed`
+  - [ ] `favorite_toggled`
+  - [ ] `report_submitted`
+  - [ ] `admin_approved` / `admin_rejected`
+- [ ] Set up crash/error tracking dashboards.
+- [ ] Create alerts for function failures and moderation queue backlogs.
+
+### Launch prep
+- [ ] Prepare TestFlight build and Android internal track release.
+- [ ] Create moderation SOP/runbook.
+- [ ] Document rollback and incident response steps.
+- [ ] Freeze MVP scope and cut release candidate.
+
+---
+
+## Map Provider Decision (Locked for MVP)
+
+### Decision
+- [ ] Use Google Maps for MVP via `google_maps_flutter`.
+
+### Setup tasks
+- [ ] Enable Maps SDK for iOS and Android in Google Cloud.
+- [ ] Create separate iOS and Android API keys.
+- [ ] Restrict iOS key by bundle identifier.
+- [ ] Restrict Android key by package name + SHA-1.
+- [ ] Add billing budget and alert thresholds (50/80/100%).
+- [ ] Verify map renders on physical iOS + Android devices.
+
+### Architecture guardrail
+- [ ] Introduce `MapService` abstraction to isolate provider-specific code.
+- [ ] Keep map adapter swappable (future Mapbox fallback if cost/features change).
+- [ ] Add map-load failure fallback UI and logging.
+
+---
+
+## Explicit Edge Cases to Validate (Do Not Skip)
+
+### Auth/admin
+- [ ] Non-allowlisted user cannot access admin actions.
+- [ ] Admin token refresh/session expiry is handled gracefully.
+- [ ] Unauthorized users cannot mutate moderation fields via direct API calls.
+
+### Data integrity
+- [ ] `reportCount` increments correctly under concurrent reports.
+- [ ] `createdAt/reviewedAt` use server timestamps only.
+- [ ] Invalid enum values are rejected at rules/function layer.
+- [ ] Removed/rejected spots never leak into approved query path.
+
+### UX/error states
+- [ ] Submit flow handles:
+  - [ ] upload timeout
+  - [ ] function timeout
+  - [ ] intermittent connection drops
+- [ ] User receives clear errors and can retry safely.
+- [ ] Duplicate tap/submit does not create duplicate spot docs.
+- [ ] Favorites remain stable across app restart and app updates.
+
+### Privacy/compliance
+- [ ] Strip or ignore sensitive EXIF metadata where applicable.
+- [ ] Define retention policy for rejected/removed content and reports.
+- [ ] Add user-facing data disclaimer verbiage to More tab.
+
+---
+
+## Definition of Done (MVP)
+
+- [ ] All Phase 1 + Phase 2 tasks completed.
+- [ ] PRD acceptance criteria fully passed.
+- [ ] Security rules tests passing.
+- [ ] Critical edge-case checklist passed.
+- [ ] Internal beta build available on iOS and Android tracks.
+- [ ] Moderation workflow usable by admin team with no blockers.
