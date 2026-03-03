@@ -11,7 +11,9 @@
 ### Project setup
 - [x] Initialize project structure: `mobile/`, `admin/`, `functions/`, `infra/`.
   - ✅ Created top-level directories in repo root to establish mobile app, admin panel, backend functions, and infrastructure workstreams.
-- [ ] Set up Firebase projects (`dev`, `prod`) and access controls.
+- [x] Set up Firebase projects (`dev`, `prod`) and access controls.
+  - ✅ Added `.firebaserc` aliases for `mspot-dev` and `mspot-prod`, plus `infra/firebase/README.md` access-control baseline.
+  - ✅ Added `infra/scripts/verify_firebase_setup.py` to validate required Firebase project alias wiring.
 - [ ] Configure Firestore, Storage, Cloud Functions, and Firebase Auth.
 - [ ] Define environment config strategy (Flutter flavors + per-env Firebase config).
 - [ ] Add CI pipelines for lint/test/build (mobile, admin, functions).

@@ -1,0 +1,7 @@
+{
+  "projects": {
+    "dev": "mspot-dev",
+    "prod": "mspot-prod"
+  },
+  "targets": {}
+}
