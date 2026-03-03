@@ -74,7 +74,9 @@
 - [x] Query and render approved spots (`status == approved`).
   - ✅ Added `StudySpotRepository.fetchApprovedSpots()` in `mobile/app/lib/screens/map_tab.dart` to query only approved records from the spot dataset.
   - ✅ Updated `MapTab` to render approved spot cards plus loading/empty/error states, and added regression coverage in `infra/tests/test_mobile_bottom_tab_shell.py`.
-- [ ] Build spot detail bottom sheet (title, area, tags, vibe, notes/photo when present).
+- [x] Build spot detail bottom sheet (title, area, tags, vibe, notes/photo when present).
+  - ✅ Added `SpotDetailSheet` in `mobile/app/lib/screens/map_tab.dart` and wired approved spot cards to open it via `showModalBottomSheet`.
+  - ✅ Bottom sheet now shows title, area badge, tags, vibe, and conditionally renders notes and photo content when present.
 
 ### Add Spot flow
 - [ ] Add `Add Spot` FAB and enter Pin Mode.

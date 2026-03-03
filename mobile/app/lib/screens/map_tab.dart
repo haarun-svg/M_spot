@@ -25,17 +25,25 @@ class StudySpot {
     required this.id,
     required this.title,
     required this.area,
+    required this.tags,
+    required this.vibe,
     required this.latitude,
     required this.longitude,
     required this.status,
+    this.notes,
+    this.photoUrl,
   });
 
   final String id;
   final String title;
   final String area;
+  final List<String> tags;
+  final String vibe;
   final double latitude;
   final double longitude;
   final SpotStatus status;
+  final String? notes;
+  final String? photoUrl;
 }
 
 class StudySpotRepository {
@@ -53,22 +61,30 @@ const List<StudySpot> _seedSpots = <StudySpot>[
     id: 'spot-1',
     title: 'Shapiro Reading Nook',
     area: 'central',
+    tags: <String>['quiet', 'outlets'],
+    vibe: 'low_key',
     latitude: 42.2769,
     longitude: -83.7382,
     status: SpotStatus.approved,
+    notes: 'Best before noon. Plenty of desk lamps near the stacks.',
   ),
   StudySpot(
     id: 'spot-2',
     title: 'Duderstadt Atrium',
     area: 'north',
+    tags: <String>['group', 'late_night'],
+    vibe: 'moderate',
     latitude: 42.2928,
     longitude: -83.7165,
     status: SpotStatus.approved,
+    photoUrl: 'https://example.com/spot-2.jpg',
   ),
   StudySpot(
     id: 'spot-3',
     title: 'Diag Pop-up Table',
     area: 'central',
+    tags: <String>['outdoor'],
+    vibe: 'crowded',
     latitude: 42.2762,
     longitude: -83.7401,
     status: SpotStatus.pending,
@@ -158,6 +174,16 @@ class MapTab extends StatelessWidget {
                               subtitle: Text(
                                 '${spot.area.toUpperCase()} • ${spot.latitude.toStringAsFixed(4)}, ${spot.longitude.toStringAsFixed(4)}',
                               ),
+                              trailing: const Icon(Icons.chevron_right),
+                              onTap: () {
+                                showModalBottomSheet<void>(
+                                  context: context,
+                                  isScrollControlled: true,
+                                  builder: (BuildContext context) {
+                                    return SpotDetailSheet(spot: spot);
+                                  },
+                                );
+                              },
                             ),
                           ),
                       ],
@@ -166,6 +192,76 @@ class MapTab extends StatelessWidget {
                 ),
               ),
             ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class SpotDetailSheet extends StatelessWidget {
+  const SpotDetailSheet({
+    required this.spot,
+    super.key,
+  });
+
+  final StudySpot spot;
+
+  @override
+  Widget build(BuildContext context) {
+    return SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(20, 16, 20, 24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            Center(
+              child: Container(
+                width: 36,
+                height: 4,
+                decoration: BoxDecoration(
+                  color: Colors.black26,
+                  borderRadius: BorderRadius.circular(2),
+                ),
+              ),
+            ),
+            const SizedBox(height: 16),
+            Text(spot.title, style: Theme.of(context).textTheme.titleLarge),
+            const SizedBox(height: 8),
+            Chip(label: Text(spot.area.toUpperCase())),
+            const SizedBox(height: 16),
+            Text('Tags: ${spot.tags.join(', ')}'),
+            const SizedBox(height: 8),
+            Text('Vibe: ${spot.vibe}'),
+            if (spot.notes != null) ...<Widget>[
+              const SizedBox(height: 8),
+              Text('Notes: ${spot.notes}'),
+            ],
+            if (spot.photoUrl != null) ...<Widget>[
+              const SizedBox(height: 12),
+              ClipRRect(
+                borderRadius: BorderRadius.circular(12),
+                child: Image.network(
+                  spot.photoUrl!,
+                  height: 180,
+                  width: double.infinity,
+                  fit: BoxFit.cover,
+                  errorBuilder: (
+                    BuildContext context,
+                    Object error,
+                    StackTrace? stackTrace,
+                  ) {
+                    return Container(
+                      height: 180,
+                      color: Colors.black12,
+                      alignment: Alignment.center,
+                      child: const Text('Photo unavailable'),
+                    );
+                  },
+                ),
+              ),
+            ],
           ],
         ),
       ),

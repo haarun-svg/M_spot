@@ -38,6 +38,16 @@ class MobileBottomTabShellTests(unittest.TestCase):
         self.assertIn("FutureBuilder<List<StudySpot>>", content)
         self.assertIn("Approved spots:", content)
 
+    def test_map_tab_includes_spot_detail_bottom_sheet(self) -> None:
+        content = MAP_TAB_DART.read_text(encoding="utf-8")
+
+        self.assertIn("showModalBottomSheet<void>", content)
+        self.assertIn("SpotDetailSheet", content)
+        self.assertIn("Text('Tags:", content)
+        self.assertIn("Text('Vibe:", content)
+        self.assertIn("if (spot.notes != null)", content)
+        self.assertIn("if (spot.photoUrl != null)", content)
+
 
 if __name__ == "__main__":
     unittest.main()
