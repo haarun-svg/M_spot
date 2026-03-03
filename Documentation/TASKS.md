@@ -25,7 +25,9 @@
   - ✅ Added scaffold verification scripts (`verify_admin_scaffold.py`, `verify_ci_pipeline_config.py`) and aligned `functions/package.json` linting to TypeScript checks for green CI execution.
 
 ### Shared contracts & schema
-- [ ] Define shared enums/constants: `area`, `vibe`, `status`, `reportReason`.
+- [x] Define shared enums/constants: `area`, `vibe`, `status`, `reportReason`.
+  - ✅ Added canonical enum contract at `infra/shared_enums.json` for `area`, `vibe`, `status`, and `reportReason`.
+  - ✅ Added `infra/scripts/verify_shared_enums.py` to enforce enum values and ordering for cross-surface consistency.
 - [ ] Finalize Firestore schema for `studySpots` and `reports`.
 - [ ] Add required Firestore indexes (`status`, `area`, `createdAt`, moderation views).
 - [ ] Create seed/dev fixtures for spot and report test data.

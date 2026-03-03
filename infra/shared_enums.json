@@ -1,0 +1,25 @@
+{
+  "area": [
+    "central",
+    "north",
+    "downtown"
+  ],
+  "vibe": [
+    "low_key",
+    "moderate",
+    "crowded"
+  ],
+  "status": [
+    "pending",
+    "approved",
+    "rejected",
+    "removed"
+  ],
+  "reportReason": [
+    "spam",
+    "duplicate",
+    "inappropriate",
+    "wrong_location",
+    "other"
+  ]
+}
