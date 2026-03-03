@@ -1,0 +1,89 @@
+{
+  "collections": {
+    "studySpots": {
+      "description": "User-submitted study spots moderated by admins before public visibility.",
+      "required": {
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 60
+        },
+        "lat": {
+          "type": "number",
+          "minimum": -90,
+          "maximum": 90
+        },
+        "lng": {
+          "type": "number",
+          "minimum": -180,
+          "maximum": 180
+        },
+        "area": {
+          "type": "enum",
+          "source": "shared_enums.area"
+        },
+        "tags": {
+          "type": "array<string>",
+          "maxItems": 8
+        },
+        "vibe": {
+          "type": "enum",
+          "source": "shared_enums.vibe"
+        },
+        "status": {
+          "type": "enum",
+          "source": "shared_enums.status"
+        },
+        "createdAt": {
+          "type": "timestamp",
+          "serverGenerated": true
+        },
+        "dedupeKey": {
+          "type": "string"
+        },
+        "reportCount": {
+          "type": "number",
+          "minimum": 0,
+          "default": 0
+        }
+      },
+      "optional": {
+        "notes": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "photoUrl": {
+          "type": "string"
+        },
+        "reviewedAt": {
+          "type": "timestamp",
+          "serverGenerated": true
+        },
+        "reviewedBy": {
+          "type": "string"
+        }
+      }
+    },
+    "reports": {
+      "description": "User-generated abuse and quality reports attached to study spots.",
+      "required": {
+        "spotId": {
+          "type": "string"
+        },
+        "reason": {
+          "type": "enum",
+          "source": "shared_enums.reportReason"
+        },
+        "createdAt": {
+          "type": "timestamp",
+          "serverGenerated": true
+        }
+      },
+      "optional": {
+        "details": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

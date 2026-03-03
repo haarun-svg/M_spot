@@ -28,7 +28,9 @@
 - [x] Define shared enums/constants: `area`, `vibe`, `status`, `reportReason`.
   - ✅ Added canonical enum contract at `infra/shared_enums.json` for `area`, `vibe`, `status`, and `reportReason`.
   - ✅ Added `infra/scripts/verify_shared_enums.py` to enforce enum values and ordering for cross-surface consistency.
-- [ ] Finalize Firestore schema for `studySpots` and `reports`.
+- [x] Finalize Firestore schema for `studySpots` and `reports`.
+  - ✅ Added canonical schema contract at `infra/firebase/firestore.schema.json` covering required/optional fields, constraints, and enum linkages.
+  - ✅ Added `infra/scripts/verify_firestore_schema.py` to validate collection shape and enforce references to `infra/shared_enums.json`.
 - [ ] Add required Firestore indexes (`status`, `area`, `createdAt`, moderation views).
 - [ ] Create seed/dev fixtures for spot and report test data.
 
