@@ -31,7 +31,9 @@
 - [x] Finalize Firestore schema for `studySpots` and `reports`.
   - ✅ Added canonical schema contract at `infra/firebase/firestore.schema.json` covering required/optional fields, constraints, and enum linkages.
   - ✅ Added `infra/scripts/verify_firestore_schema.py` to validate collection shape and enforce references to `infra/shared_enums.json`.
-- [ ] Add required Firestore indexes (`status`, `area`, `createdAt`, moderation views).
+- [x] Add required Firestore indexes (`status`, `area`, `createdAt`, moderation views).
+  - ✅ Added composite indexes in `infra/firebase/firestore.indexes.json` for approved-map reads, area-filtered sorting, and moderation queues.
+  - ✅ Added `infra/scripts/verify_firestore_indexes.py` to enforce required index coverage in CI/local checks.
 - [ ] Create seed/dev fixtures for spot and report test data.
 
 ### Security baseline
