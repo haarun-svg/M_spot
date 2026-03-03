@@ -1,6 +1,21 @@
 rules_version = '2';
 service firebase.storage {
   match /b/{bucket}/o {
+    function isSpotPhotoUpload() {
+      return request.resource != null
+        && request.resource.size > 0
+        && request.resource.size <= 5 * 1024 * 1024
+        && request.resource.contentType.matches('image/.*');
+    }
+
+    match /spotPhotos/{spotId}/{photoFilename} {
+      allow read: if true;
+      allow create: if isSpotPhotoUpload()
+        && spotId.matches('^[A-Za-z0-9_-]{6,80}$')
+        && photoFilename.matches('^[A-Za-z0-9_-]{8,120}\\.jpg$');
+      allow update, delete: if false;
+    }
+
     match /{allPaths=**} {
       allow read, write: if false;
     }

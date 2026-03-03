@@ -51,7 +51,9 @@
   - [x] Admin-only updates for moderation/status fields.
     - ✅ Added `isAdminModerationUpdate()` in `infra/firebase/firestore.rules` to require an admin custom claim and limit mutable fields to `status`, `reviewedAt`, and `reviewedBy`.
     - ✅ Extended `infra/scripts/verify_firestore_rules_baseline.py` with assertions for admin-claim checks and moderation-only update gating.
-- [ ] Implement Storage rules for spot photo uploads.
+- [x] Implement Storage rules for spot photo uploads.
+  - ✅ Updated `infra/firebase/storage.rules` to allow constrained public photo uploads only under `spotPhotos/{spotId}/{photoFilename}` with image MIME, file-size, and filename/path validation.
+  - ✅ Added `infra/scripts/verify_storage_rules_baseline.py` so CI/local checks can enforce the storage upload guardrails and default-deny fallback.
 - [ ] Add automated rules tests for allowed/denied cases.
 
 ---
