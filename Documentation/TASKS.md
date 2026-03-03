@@ -14,7 +14,9 @@
 - [x] Set up Firebase projects (`dev`, `prod`) and access controls.
   - ✅ Added `.firebaserc` aliases for `mspot-dev` and `mspot-prod`, plus `infra/firebase/README.md` access-control baseline.
   - ✅ Added `infra/scripts/verify_firebase_setup.py` to validate required Firebase project alias wiring.
-- [ ] Configure Firestore, Storage, Cloud Functions, and Firebase Auth.
+- [x] Configure Firestore, Storage, Cloud Functions, and Firebase Auth.
+  - ✅ Added root `firebase.json` wiring for Firestore, Storage, Functions (Node 20), and local emulator ports.
+  - ✅ Added baseline rules/indexes, Cloud Functions TS scaffold, auth provider config, and `verify_firebase_services_config.py` validation.
 - [ ] Define environment config strategy (Flutter flavors + per-env Firebase config).
 - [ ] Add CI pipelines for lint/test/build (mobile, admin, functions).
 

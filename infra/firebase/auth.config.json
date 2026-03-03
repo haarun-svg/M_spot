@@ -1,0 +1,14 @@
+{
+  "providers": {
+    "anonymous": true,
+    "emailLink": false,
+    "google": false
+  },
+  "authorizedDomains": [
+    "localhost"
+  ],
+  "adminAllowlist": {
+    "source": "infra/firebase/admin_allowlist.txt",
+    "description": "List one admin email per line for web panel allowlist checks."
+  }
+}
