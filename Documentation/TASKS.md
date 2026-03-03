@@ -20,7 +20,9 @@
 - [x] Define environment config strategy (Flutter flavors + per-env Firebase config).
   - ✅ Added `mobile/config/environment_strategy.json` to lock flavor-to-project mapping, dart-define files, and Firebase output locations.
   - ✅ Added `mobile/config/env/{dev,prod}.json` plus `infra/scripts/verify_mobile_env_config.py` to validate the strategy against `.firebaserc`.
-- [ ] Add CI pipelines for lint/test/build (mobile, admin, functions).
+- [x] Add CI pipelines for lint/test/build (mobile, admin, functions).
+  - ✅ Added `.github/workflows/ci.yml` with dedicated `mobile`, `admin`, and `functions` jobs, each running explicit lint/test/build steps on push/PR.
+  - ✅ Added scaffold verification scripts (`verify_admin_scaffold.py`, `verify_ci_pipeline_config.py`) and aligned `functions/package.json` linting to TypeScript checks for green CI execution.
 
 ### Shared contracts & schema
 - [ ] Define shared enums/constants: `area`, `vibe`, `status`, `reportReason`.
