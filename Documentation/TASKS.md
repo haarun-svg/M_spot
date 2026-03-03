@@ -9,7 +9,8 @@
 ## Phase 0 - Foundation & Architecture Baseline
 
 ### Project setup
-- [ ] Initialize project structure: `mobile/`, `admin/`, `functions/`, `infra/`.
+- [x] Initialize project structure: `mobile/`, `admin/`, `functions/`, `infra/`.
+  - ✅ Created top-level directories in repo root to establish mobile app, admin panel, backend functions, and infrastructure workstreams.
 - [ ] Set up Firebase projects (`dev`, `prod`) and access controls.
 - [ ] Configure Firestore, Storage, Cloud Functions, and Firebase Auth.
 - [ ] Define environment config strategy (Flutter flavors + per-env Firebase config).
