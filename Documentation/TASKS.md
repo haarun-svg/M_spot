@@ -71,7 +71,9 @@
 - [x] Build Map tab with UMich-centered default viewport.
   - ✅ Replaced the placeholder map tab with a structured map surface scaffold and locked a UMich default viewport constant (`42.2780, -83.7382`, zoom `14.0`).
   - ✅ Added regression coverage in `infra/tests/test_mobile_bottom_tab_shell.py` to enforce the viewport defaults in source.
-- [ ] Query and render approved spots (`status == approved`).
+- [x] Query and render approved spots (`status == approved`).
+  - ✅ Added `StudySpotRepository.fetchApprovedSpots()` in `mobile/app/lib/screens/map_tab.dart` to query only approved records from the spot dataset.
+  - ✅ Updated `MapTab` to render approved spot cards plus loading/empty/error states, and added regression coverage in `infra/tests/test_mobile_bottom_tab_shell.py`.
 - [ ] Build spot detail bottom sheet (title, area, tags, vibe, notes/photo when present).
 
 ### Add Spot flow

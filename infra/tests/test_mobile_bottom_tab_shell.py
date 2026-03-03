@@ -30,6 +30,14 @@ class MobileBottomTabShellTests(unittest.TestCase):
         self.assertIn("longitude: -83.7382", content)
         self.assertIn("zoom: 14.0", content)
 
+    def test_map_tab_queries_and_renders_approved_spots(self) -> None:
+        content = MAP_TAB_DART.read_text(encoding="utf-8")
+
+        self.assertIn("fetchApprovedSpots", content)
+        self.assertIn("spot.status == SpotStatus.approved", content)
+        self.assertIn("FutureBuilder<List<StudySpot>>", content)
+        self.assertIn("Approved spots:", content)
+
 
 if __name__ == "__main__":
     unittest.main()
