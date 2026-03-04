@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>MSpot Admin</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <div class="background-glow background-glow-left"></div>
+    <div class="background-glow background-glow-right"></div>
+
+    <main class="admin-shell">
+      <header class="shell-header">
+        <p class="kicker">MSpot moderation panel</p>
+        <h1>Admin access</h1>
+        <p class="subtitle">Sign in with Firebase Auth. Access is restricted to allowlisted admin emails.</p>
+      </header>
+
+      <section class="panel" id="login-panel">
+        <h2>Sign in</h2>
+        <form id="admin-login-form" novalidate>
+          <label class="field">
+            <span>Email</span>
+            <input id="admin-email" name="email" type="email" autocomplete="email" required>
+          </label>
+
+          <label class="field">
+            <span>Password</span>
+            <input id="admin-password" name="password" type="password" autocomplete="current-password" required>
+          </label>
+
+          <button id="admin-login-button" type="submit">Sign in</button>
+        </form>
+
+        <p id="login-status" aria-live="polite">Waiting for sign-in.</p>
+      </section>
+
+      <section class="panel" id="admin-panel" hidden>
+        <div class="admin-header-row">
+          <h2>Pending queue</h2>
+          <button id="queue-refresh-button" type="button">Refresh queue</button>
+        </div>
+        <p id="admin-email-label">Signed in as:</p>
+        <p id="queue-status" class="panel-note">Loading pending spots...</p>
+
+        <div class="queue-layout">
+          <aside class="queue-column">
+            <ul id="pending-queue" class="pending-queue"></ul>
+          </aside>
+
+          <section class="detail-column">
+            <p id="detail-empty-state">Select a pending spot to review details.</p>
+
+            <article id="pending-detail" hidden>
+              <h3 id="detail-title"></h3>
+              <p id="detail-area"></p>
+              <p id="detail-vibe"></p>
+              <p id="detail-notes"></p>
+              <p id="detail-flags"></p>
+              <div id="detail-map-preview" aria-label="map preview">
+                <span id="detail-map-pin" aria-hidden="true">📍</span>
+              </div>
+              <p id="detail-coordinates"></p>
+
+              <label class="field" for="decision-reason">
+                <span>Decision reason (optional)</span>
+                <textarea id="decision-reason" rows="3" maxlength="240"></textarea>
+              </label>
+
+              <div class="decision-actions">
+                <button id="approve-button" type="button">Approve</button>
+                <button id="reject-button" type="button" class="danger">Reject</button>
+                <button id="remove-button" type="button" class="danger">Remove</button>
+              </div>
+
+              <p id="moderation-status" aria-live="polite"></p>
+            </article>
+
+            <section class="audit-panel">
+              <h3>Moderation audit</h3>
+              <p id="audit-status" class="panel-note">Loading audit activity...</p>
+              <ul id="audit-list" class="audit-list"></ul>
+            </section>
+          </section>
+        </div>
+
+        <button id="admin-signout-button" type="button" class="secondary-action">Sign out</button>
+      </section>
+    </main>
+
+    <script src="./firebase_config.local.js"></script>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

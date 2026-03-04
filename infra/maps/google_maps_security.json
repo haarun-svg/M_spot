@@ -1,0 +1,37 @@
+{
+  "provider": "google_maps_flutter",
+  "sdkEnablement": {
+    "ios": true,
+    "android": true
+  },
+  "apiKeys": {
+    "ios": {
+      "name": "mspot-ios-maps-key",
+      "restrictedByBundleIdentifier": true,
+      "allowedBundleIdentifiers": [
+        "com.mspot.app"
+      ]
+    },
+    "android": {
+      "name": "mspot-android-maps-key",
+      "restrictedByPackageAndSha1": true,
+      "allowedPackageNames": [
+        "com.mspot.app"
+      ],
+      "allowedSha1Fingerprints": [
+        "AA:BB:CC:DD:EE:FF:11:22:33:44:55:66:77:88:99:AA:BB:CC:DD:EE"
+      ]
+    }
+  },
+  "billingAlerts": {
+    "thresholdsPercent": [
+      50,
+      80,
+      100
+    ]
+  },
+  "physicalDeviceVerification": {
+    "ios": true,
+    "android": true
+  }
+}

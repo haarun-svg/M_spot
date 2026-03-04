@@ -61,6 +61,13 @@
         },
         "reviewedBy": {
           "type": "string"
+        },
+        "decisionReason": {
+          "type": "string",
+          "maxLength": 240
+        },
+        "moderationFlags": {
+          "type": "object"
         }
       }
     },
@@ -82,6 +89,41 @@
       "optional": {
         "details": {
           "type": "string"
+        },
+        "clientIdentity": {
+          "type": "string"
+        }
+      }
+    },
+    "moderationAudit": {
+      "description": "Audit history of moderation actions for administrative review.",
+      "required": {
+        "spotId": {
+          "type": "string"
+        },
+        "actorEmail": {
+          "type": "string"
+        },
+        "decision": {
+          "type": "string"
+        },
+        "previousStatus": {
+          "type": "enum",
+          "source": "shared_enums.status"
+        },
+        "nextStatus": {
+          "type": "enum",
+          "source": "shared_enums.status"
+        },
+        "createdAt": {
+          "type": "timestamp",
+          "serverGenerated": true
+        }
+      },
+      "optional": {
+        "decisionReason": {
+          "type": "string",
+          "maxLength": 240
         }
       }
     }

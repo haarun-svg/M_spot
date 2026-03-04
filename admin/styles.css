@@ -1,0 +1,342 @@
+:root {
+  --bg-ink: #071526;
+  --panel-bg: rgba(7, 21, 38, 0.82);
+  --panel-border: rgba(161, 188, 219, 0.25);
+  --text-main: #e8f2ff;
+  --text-muted: #a6bdd9;
+  --accent: #44c2ff;
+  --accent-strong: #0ea5e9;
+  --error: #ff8c8c;
+  --success: #7bf2be;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "IBM Plex Sans", "Segoe UI", sans-serif;
+  color: var(--text-main);
+  background:
+    radial-gradient(circle at 10% 10%, #18324e 0%, rgba(24, 50, 78, 0) 52%),
+    radial-gradient(circle at 84% 16%, #133857 0%, rgba(19, 56, 87, 0) 44%),
+    linear-gradient(150deg, #050d17 0%, #071526 46%, #0a2239 100%);
+}
+
+.background-glow {
+  position: fixed;
+  border-radius: 999px;
+  filter: blur(56px);
+  pointer-events: none;
+}
+
+.background-glow-left {
+  width: 320px;
+  height: 320px;
+  left: -120px;
+  top: -80px;
+  background: rgba(68, 194, 255, 0.22);
+}
+
+.background-glow-right {
+  width: 340px;
+  height: 340px;
+  right: -140px;
+  bottom: -140px;
+  background: rgba(20, 126, 255, 0.2);
+}
+
+.admin-shell {
+  width: min(980px, calc(100vw - 32px));
+  margin: 40px auto;
+  position: relative;
+  z-index: 1;
+}
+
+.shell-header {
+  margin-bottom: 20px;
+}
+
+.kicker {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.78rem;
+  color: var(--accent);
+}
+
+h1 {
+  margin: 8px 0 10px;
+  font-size: clamp(1.9rem, 3.6vw, 2.5rem);
+  line-height: 1.1;
+}
+
+.subtitle {
+  margin: 0;
+  color: var(--text-muted);
+  max-width: 58ch;
+}
+
+.panel {
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  border-radius: 18px;
+  padding: 20px;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 20px 50px rgba(3, 12, 22, 0.45);
+}
+
+.panel + .panel {
+  margin-top: 14px;
+}
+
+h2,
+h3 {
+  margin: 0;
+}
+
+#admin-login-form {
+  display: grid;
+  gap: 14px;
+}
+
+.field {
+  display: grid;
+  gap: 6px;
+}
+
+.field span {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+input,
+textarea {
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid rgba(161, 188, 219, 0.35);
+  background: rgba(2, 9, 17, 0.54);
+  color: var(--text-main);
+  padding: 11px 12px;
+  font: inherit;
+}
+
+input:focus,
+textarea:focus {
+  outline: 2px solid rgba(68, 194, 255, 0.45);
+  outline-offset: 1px;
+  border-color: var(--accent);
+}
+
+button {
+  border: 0;
+  border-radius: 12px;
+  padding: 11px 16px;
+  font: inherit;
+  font-weight: 600;
+  color: #02111f;
+  background: linear-gradient(140deg, #44c2ff 0%, #0ea5e9 100%);
+  cursor: pointer;
+  transition: transform 120ms ease, box-shadow 120ms ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 26px rgba(68, 194, 255, 0.28);
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+  transform: none;
+  box-shadow: none;
+}
+
+button.danger {
+  background: linear-gradient(140deg, #f97066 0%, #e74a3b 100%);
+  color: #fff;
+}
+
+.secondary-action {
+  margin-top: 14px;
+  background: rgba(161, 188, 219, 0.18);
+  color: var(--text-main);
+}
+
+#login-status {
+  margin: 12px 0 0;
+  color: var(--text-muted);
+}
+
+#login-status.error,
+#moderation-status.error {
+  color: var(--error);
+}
+
+#moderation-status.success {
+  color: var(--success);
+}
+
+#admin-email-label {
+  margin: 10px 0 4px;
+  color: var(--text-muted);
+}
+
+.panel-note {
+  margin: 0 0 12px;
+}
+
+.admin-header-row {
+  display: flex;
+  gap: 10px;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.queue-layout {
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 14px;
+}
+
+.queue-column,
+.detail-column {
+  min-height: 300px;
+  background: rgba(2, 9, 17, 0.35);
+  border: 1px solid rgba(161, 188, 219, 0.2);
+  border-radius: 14px;
+  padding: 12px;
+}
+
+.pending-queue {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.pending-queue button {
+  width: 100%;
+  text-align: left;
+  color: var(--text-main);
+  background: rgba(68, 194, 255, 0.16);
+  border: 1px solid rgba(68, 194, 255, 0.4);
+}
+
+.pending-queue button.active {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px rgba(68, 194, 255, 0.26) inset;
+}
+
+#detail-empty-state {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+#pending-detail p {
+  margin: 8px 0;
+}
+
+#detail-flags {
+  color: var(--text-muted);
+}
+
+.flag-pill {
+  display: inline-block;
+  margin: 0 6px 6px 0;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  border: 1px solid rgba(249, 112, 102, 0.45);
+  background: rgba(249, 112, 102, 0.14);
+  color: #ffd1cc;
+}
+
+#detail-map-preview {
+  margin-top: 10px;
+  border-radius: 12px;
+  height: 120px;
+  position: relative;
+  border: 1px solid rgba(68, 194, 255, 0.35);
+  background:
+    linear-gradient(0deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.02)),
+    repeating-linear-gradient(
+      90deg,
+      rgba(161, 188, 219, 0.16) 0,
+      rgba(161, 188, 219, 0.16) 1px,
+      transparent 1px,
+      transparent 32px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(161, 188, 219, 0.16) 0,
+      rgba(161, 188, 219, 0.16) 1px,
+      transparent 1px,
+      transparent 28px
+    );
+}
+
+#detail-map-pin {
+  position: absolute;
+  left: var(--marker-left, 50%);
+  top: var(--marker-top, 50%);
+  transform: translate(-50%, -100%);
+  font-size: 1.4rem;
+}
+
+.decision-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+
+#moderation-status {
+  min-height: 20px;
+}
+
+.audit-panel {
+  margin-top: 14px;
+  border-top: 1px solid rgba(161, 188, 219, 0.2);
+  padding-top: 12px;
+}
+
+.audit-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.audit-list li {
+  border: 1px solid rgba(161, 188, 219, 0.2);
+  border-radius: 10px;
+  padding: 8px 10px;
+  background: rgba(2, 9, 17, 0.4);
+}
+
+@media (max-width: 900px) {
+  .queue-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .admin-shell {
+    margin: 20px auto 24px;
+  }
+
+  .panel {
+    padding: 16px;
+  }
+
+  .admin-header-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}

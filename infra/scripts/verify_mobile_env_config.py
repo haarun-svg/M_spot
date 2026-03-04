@@ -85,6 +85,23 @@ def main() -> int:
                 f"{env_file} FIREBASE_PROJECT_ID must be '{project_id}'"
             )
 
+        if env_json.get("MAP_PROVIDER") != "google_maps_flutter":
+            return fail(
+                f"{env_file} MAP_PROVIDER must be 'google_maps_flutter' for MVP"
+            )
+
+        if not isinstance(env_json.get("GOOGLE_MAPS_IOS_API_KEY"), str) or not env_json[
+            "GOOGLE_MAPS_IOS_API_KEY"
+        ]:
+            return fail(f"{env_file} GOOGLE_MAPS_IOS_API_KEY must be a non-empty string")
+
+        if not isinstance(env_json.get("GOOGLE_MAPS_ANDROID_API_KEY"), str) or not env_json[
+            "GOOGLE_MAPS_ANDROID_API_KEY"
+        ]:
+            return fail(
+                f"{env_file} GOOGLE_MAPS_ANDROID_API_KEY must be a non-empty string"
+            )
+
     print("Mobile environment strategy check passed")
     return 0
 

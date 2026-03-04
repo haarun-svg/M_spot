@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'screens/favorites_tab.dart';
 import 'screens/map_tab.dart';
 import 'screens/more_tab.dart';
+import 'state/app_theme_controller.dart';
 
 void main() {
   runApp(const MSpotApp());
@@ -13,13 +14,27 @@ class MSpotApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'MSpot',
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF005A9C)),
-        useMaterial3: true,
-      ),
-      home: const MainTabShell(),
+    return ValueListenableBuilder<ThemeMode>(
+      valueListenable: AppThemeController.instance.themeMode,
+      builder: (BuildContext context, ThemeMode mode, Widget? child) {
+        return MaterialApp(
+          title: 'MSpot',
+          theme: ThemeData(
+            colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF005A9C)),
+            useMaterial3: true,
+          ),
+          darkTheme: ThemeData(
+            brightness: Brightness.dark,
+            colorScheme: ColorScheme.fromSeed(
+              seedColor: const Color(0xFF93C5FD),
+              brightness: Brightness.dark,
+            ),
+            useMaterial3: true,
+          ),
+          themeMode: mode,
+          home: const MainTabShell(),
+        );
+      },
     );
   }
 }

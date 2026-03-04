@@ -1,2 +1,3 @@
 # Add one allowlisted admin email per line.
 # Example: admin@umich.edu
+admin@mspot.dev

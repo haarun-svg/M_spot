@@ -2,5 +2,9 @@
   "APP_ENV": "dev",
   "FIREBASE_PROJECT_ID": "mspot-dev",
   "USE_FIREBASE_EMULATORS": true,
+  "FIREBASE_APP_CHECK_TOKEN": "",
+  "MAP_PROVIDER": "google_maps_flutter",
+  "GOOGLE_MAPS_IOS_API_KEY": "dev-ios-key-placeholder",
+  "GOOGLE_MAPS_ANDROID_API_KEY": "dev-android-key-placeholder",
   "MAP_DEFAULT_AREA": "umich"
 }

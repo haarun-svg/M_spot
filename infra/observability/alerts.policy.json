@@ -1,0 +1,33 @@
+{
+  "channels": {
+    "primary": "slack:#mspot-oncall",
+    "secondary": "email:mspot-alerts@team.local",
+    "pager": "pagerduty:mspot-critical"
+  },
+  "alerts": [
+    {
+      "name": "submitSpot_5xx_rate",
+      "condition": "error_rate >= 0.02",
+      "window": "10m",
+      "severity": "critical"
+    },
+    {
+      "name": "reportSpot_5xx_rate",
+      "condition": "error_rate >= 0.02",
+      "window": "10m",
+      "severity": "high"
+    },
+    {
+      "name": "moderation_backlog",
+      "condition": "pending_queue > 150",
+      "window": "30m",
+      "severity": "high"
+    },
+    {
+      "name": "cleanup_job_failure",
+      "condition": "last_run_status == failed",
+      "window": "24h",
+      "severity": "high"
+    }
+  ]
+}

@@ -40,9 +40,11 @@ def main() -> int:
     if not isinstance(collections, dict):
         return fail("schema must include a 'collections' object")
 
-    required_collections = {"studySpots", "reports"}
+    required_collections = {"studySpots", "reports", "moderationAudit"}
     if set(collections.keys()) != required_collections:
-        return fail("schema collections must be exactly: studySpots, reports")
+        return fail(
+            "schema collections must be exactly: studySpots, reports, moderationAudit"
+        )
 
     required_fields = {
         "studySpots": {
@@ -58,11 +60,27 @@ def main() -> int:
             "reportCount",
         },
         "reports": {"spotId", "reason", "createdAt"},
+        "moderationAudit": {
+            "spotId",
+            "actorEmail",
+            "decision",
+            "previousStatus",
+            "nextStatus",
+            "createdAt",
+        },
     }
 
     optional_fields = {
-        "studySpots": {"notes", "photoUrl", "reviewedAt", "reviewedBy"},
-        "reports": {"details"},
+        "studySpots": {
+            "notes",
+            "photoUrl",
+            "reviewedAt",
+            "reviewedBy",
+            "decisionReason",
+            "moderationFlags",
+        },
+        "reports": {"details", "clientIdentity"},
+        "moderationAudit": {"decisionReason"},
     }
 
     for collection_name, collection in collections.items():
@@ -85,6 +103,8 @@ def main() -> int:
         "studySpots.required.vibe": "vibe",
         "studySpots.required.status": "status",
         "reports.required.reason": "reportReason",
+        "moderationAudit.required.previousStatus": "status",
+        "moderationAudit.required.nextStatus": "status",
     }
 
     for key_path, enum_key in enum_sources.items():
